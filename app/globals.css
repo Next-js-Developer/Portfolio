@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #070b0a;
+  --background-elevated: #0d1512;
+  --surface: #101a16;
+  --surface-hover: #142019;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --foreground: #f4f7f5;
+  --foreground-muted: #a3b3ac;
+  --foreground-subtle: #6b7d75;
+
+  --seagreen: #2e8b57;
+  --seagreen-bright: #3fae70;
+  --mint: #3fd8ac;
+  --mint-bright: #6ee7c0;
+  --teal-deep: #0d3b36;
+  --teal: #115e59;
+  --velvet-teal: #123d3a;
+  --velvet-teal-bright: #1c5551;
+
+  --accent-gradient: linear-gradient(135deg, var(--seagreen) 0%, var(--mint) 45%, var(--velvet-teal-bright) 100%);
+  --glass-bg: rgba(16, 26, 22, 0.55);
+  --glass-border: rgba(110, 231, 192, 0.25);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
   --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+
+  --color-seagreen: var(--seagreen);
+  --color-seagreen-bright: var(--seagreen-bright);
+  --color-mint: var(--mint);
+  --color-mint-bright: var(--mint-bright);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal: var(--teal);
+  --color-velvet-teal: var(--velvet-teal);
+  --color-velvet-teal-bright: var(--velvet-teal-bright);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --animate-pulse-glow: pulse-glow 2.8s ease-in-out infinite;
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+  --animate-marquee: marquee 28s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-color: var(--mint) var(--background);
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--background);
+}
+
+/* Glassmorphism surface used by CTAs and cards */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.text-gradient {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-noise {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(63, 216, 172, 0.45), 0 0 24px 2px rgba(63, 216, 172, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(63, 216, 172, 0), 0 0 32px 6px rgba(63, 216, 172, 0.32);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Organic morphing frame for the hero portrait */
+.blob-frame-outer {
+  padding: 4px;
+  border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%;
+  background: var(--accent-gradient);
+  box-shadow: 0 30px 70px -25px rgba(63, 216, 172, 0.4);
+  animation: blob-morph 11s ease-in-out infinite;
+}
+
+.blob-frame {
+  border-radius: inherit;
+  background: var(--velvet-teal);
+  animation: blob-morph 11s ease-in-out infinite;
+}
+
+@keyframes blob-morph {
+  0%, 100% { border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%; }
+  50% { border-radius: 58% 42% 35% 65% / 55% 60% 40% 45%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
